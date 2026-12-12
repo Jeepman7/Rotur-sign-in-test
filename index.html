@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotur Login</title>
+    <script src="https://unpkg.com/rotur-sdk"></script>
+</head>
+<body>
+    <button id="login">Sign in with Rotur</button>
+    <p id="status">Not signed in</p>
+
+    <script>
+        const rotur = new Rotur({
+            app: "app_ed9f4cd55b9c3dc9"
+        });
+
+        rotur.onChange((user, denied) => {
+            if (user) {
+                document.getElementById("status").textContent =
+                    "Signed in as " + user.username;
+            } else {
+                document.getElementById("status").textContent =
+                    denied ? denied.message : "Not signed in";
+            }
+        });
+
+        document.getElementById("login").onclick = () => {
+            rotur.signIn();
+        };
+    </script>
+</body>
+</html>
